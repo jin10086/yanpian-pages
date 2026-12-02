@@ -5,18 +5,90 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>岩片 · 支持与联系</title>
 <style>
-  body { font-family: -apple-system, "PingFang SC", sans-serif; max-width: 640px; margin: 0 auto; padding: 24px 16px 64px; line-height: 1.7; color: #222; }
-  h1 { font-size: 1.5rem; } h2 { font-size: 1.1rem; margin-top: 2em; }
-  footer { color: #888; font-size: 0.9rem; }
+  :root {
+    --bg: #ffffff;
+    --fg: #222222;
+    --muted: #6e6e73;
+    --border: #e5e5ea;
+    --pill-bg: #f5f5f7;
+    --pill-active-bg: #1d1d1f;
+    --pill-active-fg: #ffffff;
+    --link: #0066cc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111113;
+      --fg: #f2f2f7;
+      --muted: #98989f;
+      --border: #2c2c2e;
+      --pill-bg: #1c1c1e;
+      --pill-active-bg: #f2f2f7;
+      --pill-active-fg: #111113;
+      --link: #5ea3ff;
+    }
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans", "Segoe UI", Roboto, sans-serif;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 20px 16px 64px;
+    line-height: 1.7;
+    color: var(--fg);
+    background: var(--bg);
+  }
+  .lang-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .lang-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--pill-bg);
+    color: var(--fg);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 0.85rem;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .lang-btn[aria-pressed="true"] {
+    background: var(--pill-active-bg);
+    color: var(--pill-active-fg);
+    border-color: var(--pill-active-bg);
+    font-weight: 600;
+  }
+  h1 { font-size: 1.5rem; margin-top: 0; }
+  h2 { font-size: 1.1rem; margin-top: 2em; }
+  a { color: var(--link); }
+  footer { color: var(--muted); font-size: 0.9rem; margin-top: 2.5em; padding-top: 1em; border-top: 1px solid var(--border); }
+  .lang-pane { display: none; }
+  .lang-pane.active { display: block; }
 </style>
 </head>
 <body>
+<nav class="lang-bar" aria-label="Language">
+  <button type="button" class="lang-btn" data-set-lang="zh-Hans" aria-pressed="true">简体中文</button>
+  <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">English</button>
+  <button type="button" class="lang-btn" data-set-lang="es" aria-pressed="false">Español</button>
+  <button type="button" class="lang-btn" data-set-lang="fr" aria-pressed="false">Français</button>
+  <button type="button" class="lang-btn" data-set-lang="de" aria-pressed="false">Deutsch</button>
+  <button type="button" class="lang-btn" data-set-lang="pt-BR" aria-pressed="false">Português (Brasil)</button>
+  <button type="button" class="lang-btn" data-set-lang="ja" aria-pressed="false">日本語</button>
+  <button type="button" class="lang-btn" data-set-lang="it" aria-pressed="false">Italiano</button>
+</nav>
+
+<article class="lang-pane active" data-lang="zh-Hans" lang="zh-Hans" data-title="岩片 · 支持与联系">
 <h1>岩片 支持与联系</h1>
 <p>岩片专注攀岩拍摄：架好手机、连接兼容云台，通过人脸开局、侧平举或点选人物开始录像。</p>
 <h2>怎么开始拍摄？</h2>
 <p>打开岩片，点「开始拍摄」，按提示授权相机、麦克风和蓝牙。在云台列表选择自己的设备，再站到镜头前侧平举；也可直接点选画面中的人物。没有云台也能录像。</p>
 <h2>支持哪些云台？</h2>
-<p>智云 CQ5、Insta360 Flow Pro、DJI OM7P。连接前关闭正在占用设备的厂商应用；若连不上，请检查电源、蓝牙权限和设备配对状态。</p>
+<p>智云 CQ5、Insta360 Flow Pro、DJI OM7P / OM8。连接前关闭正在占用设备的厂商应用；若连不上，请检查电源、蓝牙权限和设备配对状态。</p>
 <h2>人脸开局怎样用？</h2>
 <p>在拍摄设置中录入本人清晰人脸并启用人脸开局。走入画面并被识别后开始录像；距离、光线和遮挡可能影响识别，仍可侧平举或点选开拍。录入照片与识别特征只留在本机，可更换或删除。</p>
 <h2>为什么录制时屏幕变暗？</h2>
@@ -24,9 +96,237 @@
 <h2>手表是必需的吗？</h2>
 <p>不是。可选 Apple Watch 伴侣用于看锁定照片、取景镜像、录像状态及重启实拍。开拍前打开手表岩片，按手机提示确认就绪。它不再启动训练或采集心率。</p>
 <h2>拍完后可以做什么？</h2>
-<p>点刚拍视频的缩略图可回看、掐头去尾、保存、分享或删除。新剪辑另存，原片保留。1.4 起移除相册事后编辑、主体跟拍与心率功能，不会主动删除旧视频或项目文件。</p>
+<p>点刚拍视频的缩略图可回看、掐头去尾、快进擦粉与休息片段、保存、分享或删除。新剪辑另存，原片保留。1.4 起移除相册事后编辑、主体跟拍与心率功能，不会主动删除旧视频或项目文件。</p>
 <h2>隐私与联系</h2>
-<p>画面与人脸分析在本机完成；详见<a href="../privacy/">隐私政策</a>。遇到问题请联系 <a href="mailto:igaojin@qq.com">igaojin@qq.com</a>。</p>
+<p>画面与人脸分析在本机完成；详见<a class="cross-link" href="../privacy/">隐私政策</a>。遇到问题请联系 <a href="mailto:igaojin@qq.com">igaojin@qq.com</a>。</p>
 <footer>© 2026 Jin · 岩片</footer>
+</article>
+
+<article class="lang-pane" data-lang="en" lang="en" data-title="YanPian · Support &amp; Contact">
+<h1>YanPian Support &amp; Contact</h1>
+<p>YanPian is built for climbing video capture: mount your iPhone, connect a compatible gimbal, and start recording with Face Start, a T-pose, or by tapping a climber on screen.</p>
+<h2>How do I start recording?</h2>
+<p>Open YanPian, tap "Start Capture", and grant Camera, Microphone, and Bluetooth permissions when prompted. Select your gimbal from the list, then stand in front of the lens and raise your arms in a T-pose—or tap any person on screen. You can also record without a gimbal.</p>
+<h2>Which gimbals are supported?</h2>
+<p>Zhiyun CQ5, Insta360 Flow Pro, and DJI OM7P / OM8. Close any companion app from the gimbal manufacturer that may be holding the connection; if it still won't connect, check battery power, Bluetooth permissions, and pairing status.</p>
+<h2>How does Face Start work?</h2>
+<p>Enroll a clear photo of your face in Capture Settings and enable Face Start. Recording starts automatically when you walk into frame and are recognized. Distance, lighting, and occlusion can affect recognition—you can always start with a T-pose or tap instead. Your enrolled photo and features stay strictly on-device and can be replaced or deleted anytime.</p>
+<h2>Why does the screen dim while recording?</h2>
+<p>"Dim Screen While Recording" is on by default and dims the display after 8 seconds of inactivity; tap to brighten without stopping recording. You can turn it off in Capture Settings. Stopping, leaving the screen, or switching apps restores brightness.</p>
+<h2>Is an Apple Watch required?</h2>
+<p>No. The optional Apple Watch companion shows the lock-on photo, live framing preview, and recording status, and lets you restart capture. Open YanPian on your Watch before climbing and confirm readiness as prompted on iPhone. It no longer starts workouts or records heart rate.</p>
+<h2>What can I do after filming?</h2>
+<p>Tap the thumbnail beside the shutter to review clips, trim start and end, fast-forward chalk-up and rest segments, save, share, or delete. Trimmed edits save as a new clip while keeping the original intact. Starting in version 1.4, post-hoc photo-library editing, subject follow, and heart-rate overlays were removed; existing videos and project files are not deleted.</p>
+<h2>Privacy &amp; Contact</h2>
+<p>Video and face analysis run entirely on-device; see our <a class="cross-link" href="../privacy/">Privacy Policy</a>. Need help? Email <a href="mailto:igaojin@qq.com">igaojin@qq.com</a>.</p>
+<footer>© 2026 Jin · YanPian</footer>
+</article>
+
+<article class="lang-pane" data-lang="es" lang="es" data-title="YanPian · Soporte y contacto">
+<h1>Soporte y contacto de YanPian</h1>
+<p>YanPian está diseñado para grabar escalada: coloca tu iPhone, conecta un gimbal compatible e inicia la grabación con Inicio por rostro, brazos en T o tocando a la persona en pantalla.</p>
+<h2>¿Cómo empiezo a grabar?</h2>
+<p>Abre YanPian, toca «Iniciar grabación» y concede permisos de cámara, micrófono y Bluetooth. Elige tu gimbal en la lista, colócate frente a la cámara y abre los brazos en T, o toca directamente a la persona en pantalla. También puedes grabar sin gimbal.</p>
+<h2>¿Qué gimbals son compatibles?</h2>
+<p>Zhiyun CQ5, Insta360 Flow Pro y DJI OM7P / OM8. Cierra antes la app del fabricante si está ocupando la conexión; si no conecta, revisa la batería, los permisos de Bluetooth y el emparejamiento.</p>
+<h2>¿Cómo funciona el Inicio por rostro?</h2>
+<p>Registra una foto nítida de tu rostro en los ajustes de grabación y activa Inicio por rostro. La grabación comenzará automáticamente al entrar en el encuadre y ser reconocido. La distancia, la luz o las obstrucciones pueden influir, pero siempre puedes usar brazos en T o tocar en pantalla. La foto y los rasgos permanecen solo en tu dispositivo y pueden cambiarse o eliminarse en cualquier momento.</p>
+<h2>¿Por qué se atenúa la pantalla al grabar?</h2>
+<p>«Atenuar pantalla al grabar» está activado por defecto y reduce el brillo tras 8 segundos sin actividad; toca la pantalla para restaurarlo sin detener la grabación. Puedes desactivarlo en los ajustes de grabación. Al detener, salir o pasar a segundo plano, el brillo se restablece.</p>
+<h2>¿Es necesario un Apple Watch?</h2>
+<p>No. La app opcional para Apple Watch permite ver la foto de bloqueo, la vista previa de encuadre, el estado de grabación y reiniciar la captura. Ábrela antes de escalar y confirma cuando lo indique el iPhone. Ya no inicia entrenamientos ni registra frecuencia cardíaca.</p>
+<h2>¿Qué puedo hacer después de grabar?</h2>
+<p>Toca la miniatura junto al botón de grabación para revisar, recortar inicio y fin, acelerar los momentos de magnesio y descanso, guardar, compartir o eliminar. El clip editado se guarda aparte y conserva el original. Desde la versión 1.4 se eliminaron la edición posterior de fototeca, el seguimiento diferido y la frecuencia cardíaca, sin borrar vídeos ni proyectos antiguos.</p>
+<h2>Privacidad y contacto</h2>
+<p>El análisis de vídeo y rostros se realiza en el dispositivo; consulta la <a class="cross-link" href="../privacy/">Política de privacidad</a>. Si tienes preguntas, escribe a <a href="mailto:igaojin@qq.com">igaojin@qq.com</a>.</p>
+<footer>© 2026 Jin · YanPian</footer>
+</article>
+
+<article class="lang-pane" data-lang="fr" lang="fr" data-title="YanPian · Assistance et contact">
+<h1>Assistance et contact YanPian</h1>
+<p>YanPian est conçu pour filmer l'escalade : posez votre iPhone, connectez un stabilisateur compatible et lancez l'enregistrement par visage, bras en T ou en touchant le grimpeur à l'écran.</p>
+<h2>Comment commencer à filmer ?</h2>
+<p>Ouvrez YanPian, touchez « Démarrer le tournage » et autorisez l'appareil photo, le micro et le Bluetooth. Sélectionnez votre stabilisateur dans la liste, puis placez-vous devant la caméra bras en T, ou touchez directement la personne à l'écran. Vous pouvez aussi filmer sans stabilisateur.</p>
+<h2>Quels stabilisateurs sont pris en charge ?</h2>
+<p>Zhiyun CQ5, Insta360 Flow Pro et DJI OM7P / OM8. Fermez d'abord l'application du fabricant si elle occupe la connexion ; en cas d'échec, vérifiez la batterie, les autorisations Bluetooth et l'appairage.</p>
+<h2>Comment fonctionne le démarrage par visage ?</h2>
+<p>Enregistrez une photo nette de votre visage dans les réglages de tournage et activez le démarrage par visage. L'enregistrement démarre automatiquement dès que vous entrez dans le cadre et êtes reconnu. La distance, la lumière ou un obstacle peuvent affecter la détection ; vous pouvez toujours utiliser les bras en T ou toucher l'écran. La photo et les caractéristiques restent uniquement sur votre appareil et peuvent être remplacées ou supprimées à tout moment.</p>
+<h2>Pourquoi l'écran s'assombrit-il pendant l'enregistrement ?</h2>
+<p>« Assombrir l'écran pendant l'enregistrement » est activé par défaut et réduit la luminosité après 8 secondes d'inactivité ; touchez l'écran pour le raviver sans arrêter la vidéo. Cette option est désactivable dans les réglages. La luminosité revient automatiquement à l'arrêt ou en quittant l'écran.</p>
+<h2>L'Apple Watch est-elle indispensable ?</h2>
+<p>Non. L'app compagnon Apple Watch est facultative et affiche la photo de verrouillage, l'aperçu du cadrage, l'état d'enregistrement et permet de relancer le tournage. Ouvrez-la avant de grimper et confirmez selon l'invite sur iPhone. Elle ne démarre plus d'exercice et ne lit plus la fréquence cardiaque.</p>
+<h2>Que faire après le tournage ?</h2>
+<p>Touchez la miniature à côté du déclencheur pour revoir la vidéo, couper le début et la fin, accélérer les pauses et prises de magnésie, enregistrer, partager ou supprimer. Le nouveau montage est enregistré à part tout en conservant l'original. Depuis la version 1.4, l'édition a posteriori de la photothèque, le suivi différé et la fréquence cardiaque ont été retirés sans supprimer vos anciens fichiers.</p>
+<h2>Confidentialité et contact</h2>
+<p>L'analyse vidéo et faciale s'effectue sur l'appareil ; consultez la <a class="cross-link" href="../privacy/">Politique de confidentialité</a>. Pour toute question, écrivez à <a href="mailto:igaojin@qq.com">igaojin@qq.com</a>.</p>
+<footer>© 2026 Jin · YanPian</footer>
+</article>
+
+<article class="lang-pane" data-lang="de" lang="de" data-title="YanPian · Support &amp; Kontakt">
+<h1>YanPian Support &amp; Kontakt</h1>
+<p>YanPian ist fürs Kletterfilmen gemacht: iPhone aufstellen, kompatiblen Gimbal verbinden und die Aufnahme per Gesichtsstart, T-Pose oder Tippen auf eine Person starten.</p>
+<h2>Wie starte ich die Aufnahme?</h2>
+<p>Öffne YanPian, tippe auf „Aufnahme starten“ und erlaube Kamera, Mikrofon und Bluetooth. Wähle deinen Gimbal aus der Liste und stelle dich mit ausgestreckten Armen (T-Pose) vor die Kamera – oder tippe direkt auf eine Person im Bild. Aufnahmen sind auch ohne Gimbal möglich.</p>
+<h2>Welche Gimbals werden unterstützt?</h2>
+<p>Zhiyun CQ5, Insta360 Flow Pro sowie DJI OM7P / OM8. Schließe vorher Hersteller-Apps, die die Verbindung blockieren könnten; prüfe bei Problemen Akku, Bluetooth-Berechtigung und Kopplungsstatus.</p>
+<h2>Wie funktioniert der Gesichtsstart?</h2>
+<p>Hinterlege in den Aufnahmeeinstellungen ein klares Foto deines Gesichts und aktiviere den Gesichtsstart. Sobald du ins Bild trittst und erkannt wirst, startet die Aufnahme automatisch. Abstand, Licht und Verdeckung können die Erkennung beeinflussen – T-Pose oder Tippen funktionieren jederzeit alternativ. Foto und Merkmale bleiben ausschließlich auf dem Gerät und können jederzeit ersetzt oder gelöscht werden.</p>
+<h2>Warum wird der Bildschirm beim Filmen dunkler?</h2>
+<p>„Bildschirm bei Aufnahme dimmen“ ist standardmäßig aktiv und dunkelt das Display nach 8 Sekunden Inaktivität ab; kurzes Tippen hellt es wieder auf, ohne die Aufnahme zu stoppen. Die Option lässt sich in den Aufnahmeeinstellungen deaktivieren. Beim Stoppen, Verlassen oder Wechseln in den Hintergrund wird die Helligkeit wiederhergestellt.</p>
+<h2>Ist eine Apple Watch erforderlich?</h2>
+<p>Nein. Die optionale Apple-Watch-App zeigt das Bestätigungsfoto, die Live-Vorschau und den Aufnahmestatus und erlaubt einen Neustart der Aufnahme. Öffne sie vor dem Klettern und bestätige die Bereitschaft auf dem iPhone. Sie startet keine Trainings mehr und erfasst keine Herzfrequenz.</p>
+<h2>Was kann ich nach der Aufnahme tun?</h2>
+<p>Tippe auf die Vorschau neben dem Auslöser, um Videos anzusehen, Anfang und Ende zu kürzen, Chalk- und Ruhepausen zu beschleunigen, zu speichern, zu teilen oder zu löschen. Der neue Clip wird separat gespeichert, das Original bleibt erhalten. Ab Version 1.4 wurden die nachträgliche Mediathek-Bearbeitung, Subject Follow und Herzfrequenz-Overlays entfernt; bestehende Videos und Projekte werden nicht gelöscht.</p>
+<h2>Datenschutz &amp; Kontakt</h2>
+<p>Video- und Gesichtsanalyse laufen vollständig auf dem Gerät; Details findest du in der <a class="cross-link" href="../privacy/">Datenschutzerklärung</a>. Bei Fragen schreibe an <a href="mailto:igaojin@qq.com">igaojin@qq.com</a>.</p>
+<footer>© 2026 Jin · YanPian</footer>
+</article>
+
+<article class="lang-pane" data-lang="pt-BR" lang="pt-BR" data-title="YanPian · Suporte e contato">
+<h1>Suporte e contato do YanPian</h1>
+<p>O YanPian foi feito para gravar escalada: posicione o iPhone, conecte um gimbal compatível e comece a gravar com Início por rosto, braços abertos em T ou tocando na pessoa na tela.</p>
+<h2>Como começar a gravar?</h2>
+<p>Abra o YanPian, toque em "Iniciar gravação" e autorize Câmera, Microfone e Bluetooth. Escolha seu gimbal na lista, fique de frente para a lente com os braços abertos em T ou toque diretamente na pessoa na tela. Também é possível gravar sem gimbal.</p>
+<h2>Quais gimbals são compatíveis?</h2>
+<p>Zhiyun CQ5, Insta360 Flow Pro e DJI OM7P / OM8. Feche antes o app do fabricante caso esteja ocupando a conexão; se não conectar, verifique a bateria, as permissões de Bluetooth e o pareamento.</p>
+<h2>Como funciona o Início por rosto?</h2>
+<p>Cadastre uma foto nítida do seu rosto nos ajustes de gravação e ative o Início por rosto. Ao entrar no enquadramento e ser reconhecido, a gravação começa automaticamente. Distância, iluminação e obstruções podem afetar o reconhecimento — você sempre pode usar braços em T ou tocar na tela. A foto e as características ficam somente no dispositivo e podem ser trocadas ou apagadas quando quiser.</p>
+<h2>Por que a tela escurece durante a gravação?</h2>
+<p>"Escurecer tela ao gravar" vem ativado por padrão e reduz o brilho após 8 segundos sem toque; basta tocar na tela para restaurar sem interromper a gravação. Você pode desativar isso nos ajustes de gravação. O brilho volta ao normal ao parar, sair ou ir para segundo plano.</p>
+<h2>É obrigatório ter Apple Watch?</h2>
+<p>Não. O app opcional para Apple Watch mostra a foto de travamento, a prévia do enquadramento, o status da gravação e permite reiniciar a captura. Abra o app no relógio antes de escalar e confirme quando o iPhone solicitar. Ele não inicia treinos nem coleta frequência cardíaca.</p>
+<h2>O que posso fazer depois de gravar?</h2>
+<p>Toque na miniatura ao lado do botão de gravação para revisar, cortar início e fim, acelerar pausas e passadas de magnésio, salvar, compartilhar ou apagar. O novo clipe é salvo separadamente, mantendo o original intacto. A partir da versão 1.4, a edição posterior da fototeca, o rastreamento pós-gravação e a frequência cardíaca foram removidos sem apagar vídeos ou projetos antigos.</p>
+<h2>Privacidade e contato</h2>
+<p>A análise de vídeo e rosto acontece no dispositivo; veja nossa <a class="cross-link" href="../privacy/">Política de Privacidade</a>. Precisa de ajuda? Escreva para <a href="mailto:igaojin@qq.com">igaojin@qq.com</a>.</p>
+<footer>© 2026 Jin · YanPian</footer>
+</article>
+
+<article class="lang-pane" data-lang="ja" lang="ja" data-title="YanPian · サポートとお問い合わせ">
+<h1>YanPian サポートとお問い合わせ</h1>
+<p>YanPian はクライミング撮影専用アプリです。iPhone を設置して対応ジンバルと接続し、顔認識スタート、T ポーズ、または画面上の人物タップで録画を開始できます。</p>
+<h2>撮影の始め方は？</h2>
+<p>YanPian を開いて「撮影を開始」をタップし、カメラ・マイク・Bluetooth の権限を許可します。ジンバル一覧から自分の機器を選び、カメラの前で両腕を横に広げる（T ポーズ）か、画面上の人物をタップしてください。ジンバルなしでも録画できます。</p>
+<h2>対応ジンバルは？</h2>
+<p>Zhiyun CQ5、Insta360 Flow Pro、DJI OM7P / OM8 に対応しています。接続前にメーカー公式アプリが機器を占有していないか確認して終了してください。接続できない場合は電源、Bluetooth 権限、ペアリング状態を確認してください。</p>
+<h2>顔認識スタートの使い方は？</h2>
+<p>撮影設定で鮮明な顔写真を登録し、顔認識スタートを有効にします。画角に入って認識されると自動で録画が始まります。距離・明るさ・遮蔽物により認識しづらい場合は、T ポーズやタップでも開始できます。登録写真と特徴量は端末内のみに保存され、いつでも変更・削除できます。</p>
+<h2>録画中に画面が暗くなるのはなぜ？</h2>
+<p>「録画中に画面を暗くする」は初期設定でオンになっており、8 秒間操作がないと画面輝度を下げます。タップすると録画を止めずに明るさが戻ります。撮影設定からオフにできます。録画停止・画面離脱・バックグラウンド移行時は自動で元の明るさに戻ります。</p>
+<h2>Apple Watch は必須ですか？</h2>
+<p>いいえ、任意です。Apple Watch コンパニオンではロック確認写真、フレーミングプレビュー、録画状態の確認や撮影の再スタートができます。登る前に Watch 版アプリを開き、iPhone の案内に従って準備完了を確認してください。ワークアウト開始や心拍取得は行いません。</p>
+<h2>撮影後にできることは？</h2>
+<p>シャッター横のサムネイルから再生、前後トリミング、チョークアップやレスト区間の早送り、保存、共有、削除が行えます。編集後は別クリップとして保存され、元動画は写真アプリに残ります。1.4 以降で写真ライブラリの事後編集・事後追尾・心拍オーバーレイは終了しましたが、既存の動画やプロジェクトが削除されることはありません。</p>
+<h2>プライバシーとお問い合わせ</h2>
+<p>映像および顔認識の処理はすべて端末内で完結します。詳細は<a class="cross-link" href="../privacy/">プライバシーポリシー</a>をご覧ください。ご不明点は <a href="mailto:igaojin@qq.com">igaojin@qq.com</a> までお問い合わせください。</p>
+<footer>© 2026 Jin · YanPian</footer>
+</article>
+
+<article class="lang-pane" data-lang="it" lang="it" data-title="YanPian · Supporto e contatti">
+<h1>Supporto e contatti YanPian</h1>
+<p>YanPian è pensato per filmare l'arrampicata: posiziona l'iPhone, collega un gimbal compatibile e avvia la registrazione con Avvio con volto, braccia aperte a T o toccando la persona sullo schermo.</p>
+<h2>Come inizio a registrare?</h2>
+<p>Apri YanPian, tocca «Inizia ripresa» e concedi le autorizzazioni per fotocamera, microfono e Bluetooth. Seleziona il tuo gimbal dall'elenco, poi posizionati davanti all'obiettivo con le braccia aperte a T oppure tocca direttamente la persona sullo schermo. Puoi registrare anche senza gimbal.</p>
+<h2>Quali gimbal sono supportati?</h2>
+<p>Zhiyun CQ5, Insta360 Flow Pro e DJI OM7P / OM8. Prima di collegarti chiudi eventuali app del produttore che occupano il dispositivo; se non si connette, controlla batteria, permessi Bluetooth e stato di abbinamento.</p>
+<h2>Come funziona l'Avvio con volto?</h2>
+<p>Registra una foto nitida del tuo volto nelle impostazioni di ripresa e attiva Avvio con volto. La registrazione parte automaticamente quando entri nell'inquadratura e vieni riconosciuto. Distanza, luce e ostacoli possono influire sul riconoscimento: puoi sempre avviare con braccia a T o toccando lo schermo. Foto e dati di riconoscimento restano solo sul dispositivo e possono essere sostituiti o eliminati in qualsiasi momento.</p>
+<h2>Perché lo schermo si attenua durante la registrazione?</h2>
+<p>«Attenua schermo in registrazione» è attivo per impostazione predefinita e riduce la luminosità dopo 8 secondi di inattività; tocca per ripristinarla senza fermare la registrazione. Puoi disattivarlo nelle impostazioni di ripresa. Interrompendo la ripresa, uscendo o passando in background la luminosità torna normale.</p>
+<h2>Serve un Apple Watch?</h2>
+<p>No. L'app companion opzionale per Apple Watch mostra la foto di conferma aggancio, l'anteprima dell'inquadratura e lo stato della registrazione, e consente di riavviare la ripresa. Aprila prima di scalare e conferma la disponibilità su iPhone. Non avvia più allenamenti né rileva la frequenza cardiaca.</p>
+<h2>Cosa posso fare dopo la ripresa?</h2>
+<p>Tocca la miniatura accanto al pulsante di registrazione per rivedere il video, tagliare inizio e fine, velocizzare pause e momenti di magnesite, salvare, condividere o eliminare. La clip modificata viene salvata a parte mantenendo l'originale intatto. Dalla versione 1.4 l'editing a posteriori della libreria Foto, il tracciamento differito e la frequenza cardiaca sono stati rimossi senza eliminare vecchi video o progetti.</p>
+<h2>Privacy e contatti</h2>
+<p>L'analisi video e del volto avviene interamente sul dispositivo; consulta l'<a class="cross-link" href="../privacy/">Informativa sulla privacy</a>. Per assistenza scrivi a <a href="mailto:igaojin@qq.com">igaojin@qq.com</a>.</p>
+<footer>© 2026 Jin · YanPian</footer>
+</article>
+
+<script>
+(function () {
+  var SUPPORTED = ['zh-Hans', 'en', 'es', 'fr', 'de', 'pt-BR', 'ja', 'it'];
+  var STORAGE_KEY = 'yanpian.pages.lang';
+
+  function normalize(raw) {
+    if (!raw) return null;
+    var s = String(raw).trim().toLowerCase().replace(/_/g, '-');
+    if (s === 'zh' || s.indexOf('zh-') === 0) return 'zh-Hans';
+    if (s === 'pt' || s.indexOf('pt-') === 0) return 'pt-BR';
+    if (s === 'en' || s.indexOf('en-') === 0) return 'en';
+    if (s === 'es' || s.indexOf('es-') === 0) return 'es';
+    if (s === 'fr' || s.indexOf('fr-') === 0) return 'fr';
+    if (s === 'de' || s.indexOf('de-') === 0) return 'de';
+    if (s === 'ja' || s.indexOf('ja-') === 0) return 'ja';
+    if (s === 'it' || s.indexOf('it-') === 0) return 'it';
+    return null;
+  }
+
+  function detectInitialLang() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var fromQuery = normalize(params.get('lang'));
+      if (fromQuery) return fromQuery;
+    } catch (e) {}
+
+    try {
+      var saved = normalize(window.localStorage.getItem(STORAGE_KEY));
+      if (saved) return saved;
+    } catch (e) {}
+
+    var list = (navigator.languages && navigator.languages.length)
+      ? navigator.languages
+      : [navigator.language || navigator.userLanguage || ''];
+    for (var i = 0; i < list.length; i++) {
+      var matched = normalize(list[i]);
+      if (matched) return matched;
+    }
+    return 'en';
+  }
+
+  function applyLang(lang, persist) {
+    if (SUPPORTED.indexOf(lang) === -1) lang = 'en';
+    var panes = document.querySelectorAll('.lang-pane');
+    for (var i = 0; i < panes.length; i++) {
+      var pane = panes[i];
+      var active = pane.getAttribute('data-lang') === lang;
+      pane.classList.toggle('active', active);
+      if (active) {
+        var t = pane.getAttribute('data-title');
+        if (t) document.title = t;
+      }
+    }
+    var btns = document.querySelectorAll('.lang-btn');
+    for (var j = 0; j < btns.length; j++) {
+      var btn = btns[j];
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-set-lang') === lang ? 'true' : 'false');
+    }
+    document.documentElement.lang = lang;
+
+    var links = document.querySelectorAll('a.cross-link');
+    for (var k = 0; k < links.length; k++) {
+      var base = links[k].getAttribute('href').split('?')[0];
+      links[k].setAttribute('href', base + '?lang=' + encodeURIComponent(lang));
+    }
+
+    if (persist) {
+      try { window.localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+      try {
+        var url = new URL(window.location.href);
+        url.searchParams.set('lang', lang);
+        window.history.replaceState(null, '', url.toString());
+      } catch (e) {}
+    }
+  }
+
+  var buttons = document.querySelectorAll('.lang-btn');
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener('click', function () {
+      applyLang(this.getAttribute('data-set-lang'), true);
+    });
+  }
+
+  applyLang(detectInitialLang(), false);
+})();
+</script>
 </body>
 </html>

@@ -5,14 +5,89 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>岩片 · 隐私政策</title>
 <style>
-  body { font-family: -apple-system, "PingFang SC", sans-serif; max-width: 640px; margin: 0 auto; padding: 24px 16px 64px; line-height: 1.7; color: #222; }
-  h1 { font-size: 1.5rem; } h2 { font-size: 1.1rem; margin-top: 2em; }
-  .meta, footer { color: #888; font-size: 0.9rem; }
+  :root {
+    --bg: #ffffff;
+    --fg: #222222;
+    --muted: #6e6e73;
+    --border: #e5e5ea;
+    --pill-bg: #f5f5f7;
+    --pill-active-bg: #1d1d1f;
+    --pill-active-fg: #ffffff;
+    --link: #0066cc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111113;
+      --fg: #f2f2f7;
+      --muted: #98989f;
+      --border: #2c2c2e;
+      --pill-bg: #1c1c1e;
+      --pill-active-bg: #f2f2f7;
+      --pill-active-fg: #111113;
+      --link: #5ea3ff;
+    }
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans", "Segoe UI", Roboto, sans-serif;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 20px 16px 64px;
+    line-height: 1.7;
+    color: var(--fg);
+    background: var(--bg);
+  }
+  .lang-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .lang-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--pill-bg);
+    color: var(--fg);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 0.85rem;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .lang-btn[aria-pressed="true"] {
+    background: var(--pill-active-bg);
+    color: var(--pill-active-fg);
+    border-color: var(--pill-active-bg);
+    font-weight: 600;
+  }
+  h1 { font-size: 1.5rem; margin-top: 0; }
+  h2 { font-size: 1.1rem; margin-top: 2em; }
+  ul { padding-left: 1.3em; }
+  li { margin-bottom: 0.5em; }
+  a { color: var(--link); }
+  .meta, footer { color: var(--muted); font-size: 0.9rem; }
+  footer { margin-top: 2.5em; padding-top: 1em; border-top: 1px solid var(--border); }
+  .lang-pane { display: none; }
+  .lang-pane.active { display: block; }
 </style>
 </head>
 <body>
+<nav class="lang-bar" aria-label="Language">
+  <button type="button" class="lang-btn" data-set-lang="zh-Hans" aria-pressed="true">简体中文</button>
+  <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">English</button>
+  <button type="button" class="lang-btn" data-set-lang="es" aria-pressed="false">Español</button>
+  <button type="button" class="lang-btn" data-set-lang="fr" aria-pressed="false">Français</button>
+  <button type="button" class="lang-btn" data-set-lang="de" aria-pressed="false">Deutsch</button>
+  <button type="button" class="lang-btn" data-set-lang="pt-BR" aria-pressed="false">Português (Brasil)</button>
+  <button type="button" class="lang-btn" data-set-lang="ja" aria-pressed="false">日本語</button>
+  <button type="button" class="lang-btn" data-set-lang="it" aria-pressed="false">Italiano</button>
+</nav>
+
+<article class="lang-pane active" data-lang="zh-Hans" lang="zh-Hans" data-title="岩片 · 隐私政策">
 <h1>岩片 隐私政策</h1>
-<p class="meta">适用于 1.4 及后续版本 · 更新日期：2026 年 11 月 27 日</p>
+<p class="meta">适用于 1.4 及后续版本 · 更新日期：2026 年 12 月 2 日</p>
 <p>岩片是借助兼容云台拍摄攀岩视频的 iPhone 应用。无需账号，不包含广告或统计分析 SDK。我们不向服务器收集你的画面、人脸或使用记录。</p>
 <h2>拍摄与本机处理</h2>
 <ul>
@@ -29,7 +104,256 @@
 <h2>权限与删除</h2>
 <p>你可以在系统设置中撤回相机、麦克风、照片或蓝牙权限；相关功能会受限。可在拍摄设置删除录入人脸。卸载应用会移除应用本地数据，已保存至系统相册或已分享的视频由你自行管理。</p>
 <h2>联系与政策变更</h2>
-<p>政策更新发布在本页。问题请联系 <a href="mailto:igaojin@qq.com">igaojin@qq.com</a>。</p>
+<p>政策更新发布在本页。如需帮助请查看<a class="cross-link" href="../support/">支持与联系</a>，或发送邮件至 <a href="mailto:igaojin@qq.com">igaojin@qq.com</a>。</p>
 <footer>© 2026 Jin · 岩片</footer>
+</article>
+
+<article class="lang-pane" data-lang="en" lang="en" data-title="YanPian · Privacy Policy">
+<h1>YanPian Privacy Policy</h1>
+<p class="meta">Applies to version 1.4 and later · Last updated: December 2, 2026</p>
+<p>YanPian is an iPhone app for filming climbing videos with a compatible gimbal. No account is required, and the app contains no ads or analytics SDKs. We do not collect your videos, face data, or usage logs on any server.</p>
+<h2>Recording &amp; On-Device Processing</h2>
+<ul>
+<li><strong>Camera &amp; Microphone:</strong> Used with your permission to record video and ambient audio. If microphone access is denied, you can still record silent video.</li>
+<li><strong>Photos:</strong> Saves recorded videos and trimmed clips to your photo library, and accesses them when you review, share, or delete clips. When you choose to share, files are handed directly to the app or recipient you select.</li>
+<li><strong>Face Start:</strong> You may optionally enroll your face for hands-free recording start. The enrolled photo and recognition features stay strictly on your device and are never uploaded; you can replace or delete them anytime in Capture Settings. Face recognition and climber tracking run entirely on-device.</li>
+<li><strong>Bluetooth:</strong> Connects to the compatible gimbal you choose and sends framing commands directly over Bluetooth, without using the internet.</li>
+<li><strong>Apple Watch (Optional):</strong> Sends a low-resolution preview, lock-on confirmation photo, and recording status to your paired Apple Watch, and receives restart commands via Apple Watch Connectivity.</li>
+<li><strong>Framing Logs:</strong> Diagnostic logs stay on your device and are shared only when you explicitly choose to send them. Before sending a clip or log, please verify that the people and details shown are appropriate to share.</li>
+<li><strong>Auto-Belay Check:</strong> Starting in version 1.4.1, when enabled, up to the 20 most recent start-check frames and detection metrics are temporarily stored on-device for up to 7 days. You can view or delete them under "Auto-Belay False Alerts" in Capture Settings. They leave your device only if you select specific records and actively send feedback through your chosen channel.</li>
+</ul>
+<h2>Health &amp; Legacy Data</h2>
+<p>Starting in version 1.4, YanPian no longer reads or writes Apple Health data and no longer offers heart-rate overlays or workout recording. Videos and legacy projects created in earlier versions are not deleted by updating, though legacy projects no longer have an editing interface. Any existing Health records remain managed by you in the Apple Health app.</p>
+<h2>Permissions &amp; Deletion</h2>
+<p>You can revoke Camera, Microphone, Photos, or Bluetooth permissions anytime in iOS Settings (affected features will be limited). You can delete your enrolled face in Capture Settings. Uninstalling the app removes all local app data; videos already saved to Photos or shared remain under your control.</p>
+<h2>Contact &amp; Policy Updates</h2>
+<p>Policy updates are posted on this page. For help, visit <a class="cross-link" href="../support/">Support &amp; Contact</a> or email <a href="mailto:igaojin@qq.com">igaojin@qq.com</a>.</p>
+<footer>© 2026 Jin · YanPian</footer>
+</article>
+
+<article class="lang-pane" data-lang="es" lang="es" data-title="YanPian · Política de privacidad">
+<h1>Política de privacidad de YanPian</h1>
+<p class="meta">Aplicable a la versión 1.4 y posteriores · Última actualización: 2 de diciembre de 2026</p>
+<p>YanPian es una app para iPhone diseñada para grabar vídeos de escalada con un gimbal compatible. No requiere cuenta y no incluye anuncios ni SDK de analítica. No recopilamos tus vídeos, datos faciales ni registros de uso en ningún servidor.</p>
+<h2>Grabación y procesamiento en el dispositivo</h2>
+<ul>
+<li><strong>Cámara y micrófono:</strong> Con tu permiso, graban el vídeo y el sonido ambiente. Si deniegas el micrófono, aún puedes grabar vídeo sin sonido.</li>
+<li><strong>Fotos:</strong> Guarda los vídeos grabados y los clips recortados en tu fototeca, y accede a ellos al revisarlos, compartirlos o eliminarlos. Cuando decides compartir, los archivos se entregan a la app o destinatario que elijas.</li>
+<li><strong>Inicio por rostro:</strong> Puedes registrar tu rostro de forma opcional para iniciar la grabación automáticamente. La foto registrada y las características de reconocimiento permanecen solo en tu dispositivo y nunca se suben a servidores; puedes cambiarlas o eliminarlas en cualquier momento en los ajustes de grabación. El reconocimiento y el seguimiento se realizan íntegramente en el dispositivo.</li>
+<li><strong>Bluetooth:</strong> Se conecta al gimbal compatible que elijas para enviar comandos de encuadre directamente, sin pasar por internet.</li>
+<li><strong>Apple Watch (opcional):</strong> Envía al reloj enlazado una vista previa de baja resolución, la foto de confirmación de bloqueo y el estado de grabación, y recibe órdenes de reinicio mediante Watch Connectivity.</li>
+<li><strong>Registros de encuadre:</strong> Los registros de diagnóstico se guardan localmente y solo se comparten si tú decides enviarlos. Antes de enviar un clip o registro, comprueba que las personas y la información mostradas sean adecuadas para compartir.</li>
+<li><strong>Aviso de autoasegurador:</strong> Desde la versión 1.4.1, cuando está activado, hasta las 20 capturas y métricas más recientes de comprobación inicial se almacenan temporalmente en el dispositivo durante un máximo de 7 días. Puedes consultarlas o eliminarlas en «Registros de falsas alertas de autoasegurador» dentro de los ajustes de grabación. Solo salen del dispositivo si las seleccionas y envías comentarios de forma activa.</li>
+</ul>
+<h2>Salud y datos históricos</h2>
+<p>Desde la versión 1.4, YanPian ya no lee ni escribe datos de Salud ni ofrece superposición de frecuencia cardíaca ni registro de entrenamientos. Los vídeos y proyectos antiguos no se eliminan al actualizar, aunque los proyectos antiguos ya no cuentan con editor. Los registros existentes en la app Salud siguen bajo tu control en el sistema.</p>
+<h2>Permisos y eliminación</h2>
+<p>Puedes revocar los permisos de cámara, micrófono, fotos o Bluetooth en los Ajustes de iOS (las funciones afectadas quedarán limitadas). Puedes eliminar tu rostro registrado en los ajustes de grabación. Desinstalar la app elimina todos sus datos locales; los vídeos ya guardados en Fotos o compartidos quedan bajo tu control.</p>
+<h2>Contacto y cambios en la política</h2>
+<p>Las actualizaciones se publicarán en esta página. Si necesitas ayuda, visita <a class="cross-link" href="../support/">Soporte y contacto</a> o escribe a <a href="mailto:igaojin@qq.com">igaojin@qq.com</a>.</p>
+<footer>© 2026 Jin · YanPian</footer>
+</article>
+
+<article class="lang-pane" data-lang="fr" lang="fr" data-title="YanPian · Politique de confidentialité">
+<h1>Politique de confidentialité de YanPian</h1>
+<p class="meta">Applicable à la version 1.4 et ultérieures · Dernière mise à jour : 2 décembre 2026</p>
+<p>YanPian est une application iPhone dédiée à l'enregistrement de vidéos d'escalade avec un stabilisateur compatible. Aucun compte n'est requis et l'application ne contient ni publicité ni SDK d'analyse. Nous ne collectons ni vos vidéos, ni vos données faciales, ni vos journaux d'utilisation sur un serveur.</p>
+<h2>Enregistrement et traitement sur l'appareil</h2>
+<ul>
+<li><strong>Appareil photo et micro :</strong> Utilisés avec votre autorisation pour enregistrer la vidéo et le son ambiant. Si vous refusez l'accès au micro, vous pouvez tout de même filmer sans son.</li>
+<li><strong>Photos :</strong> Enregistre les vidéos et les extraits montés dans votre photothèque, et y accède pour la lecture, le partage ou la suppression. Lorsque vous partagez, les fichiers sont transmis uniquement à l'app ou au destinataire que vous choisissez.</li>
+<li><strong>Démarrage par visage :</strong> Vous pouvez enregistrer votre visage afin de déclencher automatiquement le tournage. La photo et les caractéristiques de reconnaissance restent exclusivement sur votre appareil et ne sont jamais envoyées sur un serveur ; vous pouvez les remplacer ou les supprimer à tout moment dans les réglages de tournage. La reconnaissance et le suivi s'effectuent entièrement sur l'appareil.</li>
+<li><strong>Bluetooth :</strong> Connecte le stabilisateur compatible choisi et lui envoie les commandes de cadrage directement, sans passer par Internet.</li>
+<li><strong>Apple Watch (en option) :</strong> Transmet à la montre jumelée un aperçu basse résolution, la photo de confirmation de verrouillage et l'état d'enregistrement, et reçoit les commandes de redémarrage via Watch Connectivity.</li>
+<li><strong>Journaux de cadrage :</strong> Les journaux de diagnostic restent sur votre appareil et ne sont partagés que si vous choisissez activement de les envoyer. Avant de partager une vidéo ou un journal, vérifiez que les personnes et informations visibles peuvent être partagées.</li>
+<li><strong>Alerte auto-assureur :</strong> Depuis la version 1.4.1, lorsque cette option est activée, jusqu'à 20 images et mesures récentes de vérification au départ sont conservées localement pendant 7 jours maximum. Vous pouvez les consulter ou les supprimer dans « Journaux de fausses alertes d'auto-assureur » dans les réglages de tournage. Elles ne quittent l'appareil que si vous les sélectionnez et envoyez un retour volontairement.</li>
+</ul>
+<h2>Santé et données antérieures</h2>
+<p>Depuis la version 1.4, YanPian ne lit plus et n'écrit plus de données Santé, et ne propose plus l'incrustation de fréquence cardiaque ni le suivi d'entraînement. Les vidéos et anciens projets ne sont pas supprimés lors de la mise à jour, bien que les anciens projets ne disposent plus d'interface d'édition. Les données déjà présentes dans Apple Santé restent gérées par vous dans le système.</p>
+<h2>Autorisations et suppression</h2>
+<p>Vous pouvez révoquer les accès Appareil photo, Micro, Photos ou Bluetooth dans les Réglages iOS (les fonctions concernées seront limitées). Vous pouvez supprimer votre visage enregistré dans les réglages de tournage. La désinstallation supprime les données locales de l'app ; les vidéos déjà enregistrées dans Photos ou partagées restent sous votre contrôle.</p>
+<h2>Contact et modifications</h2>
+<p>Les mises à jour sont publiées sur cette page. Pour toute question, consultez <a class="cross-link" href="../support/">Assistance et contact</a> ou écrivez à <a href="mailto:igaojin@qq.com">igaojin@qq.com</a>.</p>
+<footer>© 2026 Jin · YanPian</footer>
+</article>
+
+<article class="lang-pane" data-lang="de" lang="de" data-title="YanPian · Datenschutzerklärung">
+<h1>Datenschutzerklärung von YanPian</h1>
+<p class="meta">Gilt für Version 1.4 und neuer · Zuletzt aktualisiert: 2. Dezember 2026</p>
+<p>YanPian ist eine iPhone-App zum Filmen von Klettervideos mit einem kompatiblen Gimbal. Es ist kein Konto erforderlich und die App enthält weder Werbung noch Analyse-SDKs. Wir erheben keine Videos, Gesichtsdaten oder Nutzungsprotokolle auf Servern.</p>
+<h2>Aufnahme &amp; lokale Verarbeitung auf dem Gerät</h2>
+<ul>
+<li><strong>Kamera &amp; Mikrofon:</strong> Mit deiner Zustimmung für Video- und Tonaufnahmen. Ohne Mikrofonzugriff sind weiterhin stumme Videoaufnahmen möglich.</li>
+<li><strong>Fotos:</strong> Speichert aufgenommene Videos und geschnittene Clips in deiner Fotomediathek und greift beim Ansehen, Teilen oder Löschen darauf zu. Beim Teilen werden Dateien direkt an die von dir gewählte App oder Person übergeben.</li>
+<li><strong>Gesichtsstart:</strong> Du kannst optional dein Gesicht hinterlegen, um die Aufnahme automatisch zu starten. Foto und Erkennungsmerkmale bleiben ausschließlich auf deinem Gerät und werden niemals hochgeladen; du kannst sie jederzeit in den Aufnahmeeinstellungen ersetzen oder löschen. Gesichtserkennung und Personenverfolgung laufen vollständig lokal.</li>
+<li><strong>Bluetooth:</strong> Verbindet sich mit dem gewählten kompatiblen Gimbal und sendet Steuerbefehle für den Bildausschnitt direkt ohne Internetverbindung.</li>
+<li><strong>Apple Watch (optional):</strong> Überträgt eine niedrig aufgelöste Vorschau, das Bestätigungsfoto beim Erfassen und den Aufnahmestatus an deine gekoppelte Apple Watch und empfängt Neustartbefehle über Watch Connectivity.</li>
+<li><strong>Framing-Protokolle:</strong> Diagnoseprotokolle bleiben lokal auf dem Gerät und werden nur weitergegeben, wenn du sie aktiv teilst. Prüfe vor dem Teilen, ob abgebildete Personen und Aufnahmedaten geteilt werden dürfen.</li>
+<li><strong>Selbstsicherungs-Hinweis:</strong> Ab Version 1.4.1 werden bei aktivierter Funktion bis zu 20 aktuelle Startprüfungs-Frames und Messwerte bis zu 7 Tage lang lokal zwischengespeichert. Du kannst sie in den Aufnahmeeinstellungen unter „Fehlalarm-Protokolle (Selbstsicherung)“ einsehen oder löschen. Sie verlassen das Gerät nur, wenn du Einträge auswählst und aktiv als Feedback sendest.</li>
+</ul>
+<h2>Health &amp; ältere Daten</h2>
+<p>Ab Version 1.4 liest oder schreibt YanPian keine Apple-Health-Daten mehr und bietet keine Herzfrequenz-Einblendung oder Trainingsaufzeichnung mehr an. Videos und ältere Projekte werden durch ein Update nicht gelöscht, für ältere Projekte gibt es jedoch keinen Bearbeitungszugang mehr. Bestehende Einträge in Apple Health verwaltest du weiterhin selbst im System.</p>
+<h2>Berechtigungen &amp; Löschung</h2>
+<p>Du kannst Kamera-, Mikrofon-, Foto- oder Bluetooth-Berechtigungen jederzeit in den iOS-Einstellungen widerrufen (die jeweiligen Funktionen sind dann eingeschränkt). Dein hinterlegtes Gesicht kannst du in den Aufnahmeeinstellungen löschen. Beim Deinstallieren werden alle lokalen App-Daten entfernt; bereits in Fotos gespeicherte oder geteilte Videos bleiben unter deiner Kontrolle.</p>
+<h2>Kontakt &amp; Änderungen</h2>
+<p>Aktualisierungen werden auf dieser Seite veröffentlicht. Hilfe findest du unter <a class="cross-link" href="../support/">Support &amp; Kontakt</a> oder per E-Mail an <a href="mailto:igaojin@qq.com">igaojin@qq.com</a>.</p>
+<footer>© 2026 Jin · YanPian</footer>
+</article>
+
+<article class="lang-pane" data-lang="pt-BR" lang="pt-BR" data-title="YanPian · Política de Privacidade">
+<h1>Política de Privacidade do YanPian</h1>
+<p class="meta">Válida para a versão 1.4 e posteriores · Última atualização: 2 de dezembro de 2026</p>
+<p>O YanPian é um app para iPhone feito para gravar vídeos de escalada com um gimbal compatível. Não exige conta e não inclui anúncios nem SDKs de análise. Não coletamos seus vídeos, dados faciais ou registros de uso em servidores.</p>
+<h2>Gravação e processamento no dispositivo</h2>
+<ul>
+<li><strong>Câmera e microfone:</strong> Usados com sua autorização para gravar vídeo e áudio ambiente. Se negar o microfone, ainda é possível gravar vídeo sem som.</li>
+<li><strong>Fotos:</strong> Salva vídeos gravados e clipes cortados na sua fototeca e acessa esses vídeos ao revisar, compartilhar ou apagar. Quando você compartilha, os arquivos são enviados diretamente ao app ou destinatário escolhido por você.</li>
+<li><strong>Início por rosto:</strong> Você pode cadastrar seu rosto opcionalmente para iniciar a gravação automaticamente. A foto e as características de reconhecimento ficam somente no seu dispositivo e nunca são enviadas a servidores; você pode trocar ou apagar a qualquer momento nos ajustes de gravação. O reconhecimento e o rastreamento acontecem integralmente no dispositivo.</li>
+<li><strong>Bluetooth:</strong> Conecta-se ao gimbal compatível escolhido para enviar comandos de enquadramento diretamente, sem usar a internet.</li>
+<li><strong>Apple Watch (opcional):</strong> Envia ao relógio emparelhado uma prévia em baixa resolução, a foto de confirmação de travamento e o status da gravação, além de receber comandos de reinício via Watch Connectivity.</li>
+<li><strong>Registros de enquadramento:</strong> Os registros de diagnóstico permanecem no dispositivo e só são compartilhados se você decidir enviá-los. Antes de enviar um vídeo ou registro, verifique se as pessoas e informações mostradas podem ser compartilhadas.</li>
+<li><strong>Alerta de auto-belay:</strong> A partir da versão 1.4.1, quando ativado, até as 20 imagens e métricas mais recentes de verificação inicial ficam armazenadas temporariamente no dispositivo por até 7 dias. Você pode visualizar ou apagar esses itens em "Registros de falsos alertas de auto-belay" nos ajustes de gravação. Os dados só saem do dispositivo se você selecioná-los e enviar feedback ativamente.</li>
+</ul>
+<h2>Saúde e dados antigos</h2>
+<p>A partir da versão 1.4, o YanPian não lê nem grava dados do app Saúde e não oferece sobreposição de frequência cardíaca nem registro de treinos. Vídeos e projetos criados em versões anteriores não são apagados pela atualização, embora projetos antigos não tenham mais editor. Registros já existentes no app Saúde continuam sob seu controle no sistema.</p>
+<h2>Permissões e exclusão</h2>
+<p>Você pode revogar permissões de Câmera, Microfone, Fotos ou Bluetooth nos Ajustes do iOS (os recursos afetados ficarão limitados). Você pode apagar o rosto cadastrado nos ajustes de gravação. Desinstalar o app remove os dados locais; vídeos já salvos em Fotos ou compartilhados continuam sob seu controle.</p>
+<h2>Contato e alterações</h2>
+<p>Atualizações desta política são publicadas nesta página. Para ajuda, acesse <a class="cross-link" href="../support/">Suporte e contato</a> ou escreva para <a href="mailto:igaojin@qq.com">igaojin@qq.com</a>.</p>
+<footer>© 2026 Jin · YanPian</footer>
+</article>
+
+<article class="lang-pane" data-lang="ja" lang="ja" data-title="YanPian · プライバシーポリシー">
+<h1>YanPian プライバシーポリシー</h1>
+<p class="meta">バージョン 1.4 以降に適用 · 最終更新日：2026年12月2日</p>
+<p>YanPian は、対応ジンバルと組み合わせてクライミング動画を撮影する iPhone アプリです。アカウント登録は不要で、広告や解析 SDK も含まれていません。映像、顔データ、利用履歴をサーバーへ収集することはありません。</p>
+<h2>撮影と端末内処理</h2>
+<ul>
+<li><strong>カメラとマイク：</strong>許可のもとで映像と現場音声を録画します。マイクを拒否した場合でも無音動画を撮影できます。</li>
+<li><strong>写真：</strong>撮影した動画やトリミング後のクリップを写真ライブラリに保存し、確認・共有・削除時にアクセスします。共有時は、ユーザーが選択したアプリや送信先へ直接渡されます。</li>
+<li><strong>顔認識スタート：</strong>任意でご自身の顔を登録し、自動録画開始に利用できます。登録写真と認識特徴量は端末内のみに保存され、サーバーには送信されません。撮影設定からいつでも変更・削除できます。顔認識と人物追尾はすべて端末内で完結します。</li>
+<li><strong>Bluetooth：</strong>選択した対応ジンバルに接続し、フレーミング制御コマンドを直接送信します。インターネットは経由しません。</li>
+<li><strong>Apple Watch（任意）：</strong>ペアリング済みの Apple Watch へ低解像度プレビュー、ロック確認写真、録画状態を送信し、再スタート操作を受け付けます（Watch Connectivity を使用）。</li>
+<li><strong>フレーミング記録：</strong>診断用ログは端末内に保存され、ユーザーが明示的に共有した場合のみ送信先へ渡されます。共有前に写り込んだ人物や内容を確認してください。</li>
+<li><strong>オートビレイ確認アラート：</strong>バージョン 1.4.1 以降、機能を有効にすると直近最大 20 回分の開始判定フレームと判定数値が端末内に最大 7 日間一時保存されます。撮影設定の「オートビレイ誤検知ログ」から確認・削除できます。ユーザーが記録を選択して明示的にフィードバックを送信した場合のみ、選択した手段で送信先へ渡されます。</li>
+</ul>
+<h2>ヘルスケアと過去データ</h2>
+<p>バージョン 1.4 以降、ヘルスケアデータの読み取り・書き込みは行わず、心拍オーバーレイやワークアウト記録機能も提供していません。旧バージョンで作成した動画やプロジェクトがアップデートで自動削除されることはありませんが、旧プロジェクトの編集画面は終了しています。既存のヘルスケア記録は iOS の「ヘルスケア」アプリで管理してください。</p>
+<h2>権限と削除</h2>
+<p>カメラ、マイク、写真、Bluetooth の権限は iOS の「設定」からいつでも取り消せます（該当機能は制限されます）。登録した顔は撮影設定から削除できます。アプリを削除すると端末内のアプリデータは消去されますが、すでに写真アプリへ保存または共有した動画はユーザー自身で管理してください。</p>
+<h2>お問い合わせと改定</h2>
+<p>ポリシーの変更は本ページで公開します。サポートについては<a class="cross-link" href="../support/">サポートとお問い合わせ</a>をご覧いただくか、<a href="mailto:igaojin@qq.com">igaojin@qq.com</a> までご連絡ください。</p>
+<footer>© 2026 Jin · YanPian</footer>
+</article>
+
+<article class="lang-pane" data-lang="it" lang="it" data-title="YanPian · Informativa sulla privacy">
+<h1>Informativa sulla privacy di YanPian</h1>
+<p class="meta">Valida per la versione 1.4 e successive · Ultimo aggiornamento: 2 dicembre 2026</p>
+<p>YanPian è un'app per iPhone progettata per filmare video di arrampicata con un gimbal compatibile. Non richiede alcun account e non include pubblicità né SDK di analisi. Non raccogliamo video, dati facciali o registri di utilizzo su alcun server.</p>
+<h2>Ripresa ed elaborazione sul dispositivo</h2>
+<ul>
+<li><strong>Fotocamera e microfono:</strong> Utilizzati con la tua autorizzazione per registrare video e audio ambientale. Se neghi l'accesso al microfono puoi comunque registrare video senza audio.</li>
+<li><strong>Foto:</strong> Salva i video registrati e le clip tagliate nella libreria Foto e vi accede per rivederli, condividerli o eliminarli. Quando condividi, i file vengono inviati direttamente all'app o al destinatario scelto da te.</li>
+<li><strong>Avvio con volto:</strong> Puoi registrare facoltativamente il tuo volto per avviare automaticamente la ripresa. La foto e i dati di riconoscimento restano esclusivamente sul dispositivo e non vengono mai caricati su server; puoi sostituirli o eliminarli in qualsiasi momento nelle impostazioni di ripresa. Riconoscimento e tracciamento avvengono interamente sul dispositivo.</li>
+<li><strong>Bluetooth:</strong> Si collega al gimbal compatibile scelto e invia i comandi di inquadratura direttamente, senza passare da Internet.</li>
+<li><strong>Apple Watch (opzionale):</strong> Invia all'Apple Watch abbinato un'anteprima a bassa risoluzione, la foto di conferma aggancio e lo stato di registrazione, e riceve i comandi di riavvio tramite Watch Connectivity.</li>
+<li><strong>Log di inquadratura:</strong> I log diagnostici restano sul dispositivo e vengono condivisi solo se scegli esplicitamente di inviarli. Prima di condividere un video o un log, verifica che le persone e le informazioni presenti siano adatte alla condivisione.</li>
+<li><strong>Avviso auto-belay:</strong> Dalla versione 1.4.1, quando attivato, fino agli ultimi 20 fotogrammi e valori di controllo iniziale vengono salvati temporaneamente sul dispositivo per un massimo di 7 giorni. Puoi consultarli o eliminarli in «Log falsi avvisi auto-belay» nelle impostazioni di ripresa. Lasciano il dispositivo solo se li selezioni e invii attivamente un feedback.</li>
+</ul>
+<h2>Salute e dati precedenti</h2>
+<p>Dalla versione 1.4, YanPian non legge né scrive più dati di Apple Salute e non offre più sovrapposizione della frequenza cardiaca né registrazione di allenamenti. I video e i progetti creati con versioni precedenti non vengono eliminati con l'aggiornamento, ma i vecchi progetti non dispongono più di un editor. I dati già presenti in Salute restano gestiti da te nel sistema.</p>
+<h2>Autorizzazioni ed eliminazione</h2>
+<p>Puoi revocare in qualsiasi momento le autorizzazioni per Fotocamera, Microfono, Foto o Bluetooth nelle Impostazioni di iOS (le funzioni interessate saranno limitate). Puoi eliminare il volto registrato nelle impostazioni di ripresa. Disinstallando l'app vengono rimossi tutti i dati locali; i video già salvati in Foto o condivisi restano sotto il tuo controllo.</p>
+<h2>Contatti e aggiornamenti</h2>
+<p>Eventuali aggiornamenti vengono pubblicati su questa pagina. Per assistenza visita <a class="cross-link" href="../support/">Supporto e contatti</a> o scrivi a <a href="mailto:igaojin@qq.com">igaojin@qq.com</a>.</p>
+<footer>© 2026 Jin · YanPian</footer>
+</article>
+
+<script>
+(function () {
+  var SUPPORTED = ['zh-Hans', 'en', 'es', 'fr', 'de', 'pt-BR', 'ja', 'it'];
+  var STORAGE_KEY = 'yanpian.pages.lang';
+
+  function normalize(raw) {
+    if (!raw) return null;
+    var s = String(raw).trim().toLowerCase().replace(/_/g, '-');
+    if (s === 'zh' || s.indexOf('zh-') === 0) return 'zh-Hans';
+    if (s === 'pt' || s.indexOf('pt-') === 0) return 'pt-BR';
+    if (s === 'en' || s.indexOf('en-') === 0) return 'en';
+    if (s === 'es' || s.indexOf('es-') === 0) return 'es';
+    if (s === 'fr' || s.indexOf('fr-') === 0) return 'fr';
+    if (s === 'de' || s.indexOf('de-') === 0) return 'de';
+    if (s === 'ja' || s.indexOf('ja-') === 0) return 'ja';
+    if (s === 'it' || s.indexOf('it-') === 0) return 'it';
+    return null;
+  }
+
+  function detectInitialLang() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var fromQuery = normalize(params.get('lang'));
+      if (fromQuery) return fromQuery;
+    } catch (e) {}
+
+    try {
+      var saved = normalize(window.localStorage.getItem(STORAGE_KEY));
+      if (saved) return saved;
+    } catch (e) {}
+
+    var list = (navigator.languages && navigator.languages.length)
+      ? navigator.languages
+      : [navigator.language || navigator.userLanguage || ''];
+    for (var i = 0; i < list.length; i++) {
+      var matched = normalize(list[i]);
+      if (matched) return matched;
+    }
+    return 'en';
+  }
+
+  function applyLang(lang, persist) {
+    if (SUPPORTED.indexOf(lang) === -1) lang = 'en';
+    var panes = document.querySelectorAll('.lang-pane');
+    for (var i = 0; i < panes.length; i++) {
+      var pane = panes[i];
+      var active = pane.getAttribute('data-lang') === lang;
+      pane.classList.toggle('active', active);
+      if (active) {
+        var t = pane.getAttribute('data-title');
+        if (t) document.title = t;
+      }
+    }
+    var btns = document.querySelectorAll('.lang-btn');
+    for (var j = 0; j < btns.length; j++) {
+      var btn = btns[j];
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-set-lang') === lang ? 'true' : 'false');
+    }
+    document.documentElement.lang = lang;
+
+    var links = document.querySelectorAll('a.cross-link');
+    for (var k = 0; k < links.length; k++) {
+      var base = links[k].getAttribute('href').split('?')[0];
+      links[k].setAttribute('href', base + '?lang=' + encodeURIComponent(lang));
+    }
+
+    if (persist) {
+      try { window.localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+      try {
+        var url = new URL(window.location.href);
+        url.searchParams.set('lang', lang);
+        window.history.replaceState(null, '', url.toString());
+      } catch (e) {}
+    }
+  }
+
+  var buttons = document.querySelectorAll('.lang-btn');
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener('click', function () {
+      applyLang(this.getAttribute('data-set-lang'), true);
+    });
+  }
+
+  applyLang(detectInitialLang(), false);
+})();
+</script>
 </body>
 </html>
