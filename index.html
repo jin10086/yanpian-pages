@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YanPian (岩片) · Auto-Tracking Climbing Camera for iPhone</title>
+<meta name="description" content="Turn your consumer phone gimbal into a hands-free 15m climbing cameraman. On-device auto-tracking, auto-zoom, lowering wide overview, and 1×–32× zero-reencode fast-forward. Free on iOS, no account required.">
+<meta property="og:title" content="YanPian (岩片) · Auto-Tracking Climbing Camera">
+<meta property="og:description" content="Mount your iPhone on DJI OM, Insta360 Flow, or Zhiyun CQ5 and climb. Auto-zoom, lowering overview, and 1-tap fast-forward for chalk-ups &amp; falls. 100% on-device.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="./assets/poster-autotrack.jpg">
+<link rel="icon" type="image/png" href="./assets/app-icon.png">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f5f5f7;
+    --fg: #1d1d1f;
+    --muted: #6e6e73;
+    --border: #e5e5ea;
+    --accent: #e84052;
+    --accent-hover: #d13244;
+    --pill-bg: #f5f5f7;
+    --pill-active-bg: #1d1d1f;
+    --pill-active-fg: #ffffff;
+    --link: #0066cc;
+    --badge-bg: rgba(232, 64, 82, 0.10);
+    --badge-fg: #c92a3b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f0f12;
+      --surface: #18181c;
+      --fg: #f2f2f7;
+      --muted: #98989f;
+      --border: #2c2c32;
+      --pill-bg: #1c1c21;
+      --pill-active-bg: #f2f2f7;
+      --pill-active-fg: #111113;
+      --link: #66aaff;
+      --badge-bg: rgba(232, 64, 82, 0.18);
+      --badge-fg: #ff7a88;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Hiragino Sans", "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: var(--fg);
+    background: var(--bg);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px 20px 72px;
+  }
+  .lang-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-bottom: 16px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  .lang-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--pill-bg);
+    color: var(--fg);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 0.84rem;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .lang-btn[aria-pressed="true"] {
+    background: var(--pill-active-bg);
+    color: var(--pill-active-fg);
+    border-color: var(--pill-active-bg);
+    font-weight: 600;
+  }
+  .lang-pane { display: none; }
+  .lang-pane.active { display: block; }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: center;
+    margin-bottom: 44px;
+  }
+  @media (max-width: 720px) {
+    .hero { grid-template-columns: 1fr; gap: 24px; }
+    .qr-card { display: none; }
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .app-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 13px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.14);
+  }
+  .brand-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .pill-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--badge-bg);
+    color: var(--badge-fg);
+    margin-left: 6px;
+  }
+  h1 {
+    font-size: clamp(1.75rem, 3.8vw, 2.5rem);
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    margin: 0 0 14px;
+  }
+  .lead {
+    font-size: 1.05rem;
+    color: var(--muted);
+    margin: 0 0 22px;
+    max-width: 58ch;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.98rem;
+    padding: 12px 22px;
+    border-radius: 12px;
+    transition: background 0.15s ease, transform 0.12s ease;
+  }
+  .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface);
+    color: var(--fg);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.94rem;
+    padding: 11px 18px;
+    border-radius: 12px;
+  }
+  .qr-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 14px;
+    text-align: center;
+    width: 164px;
+  }
+  .qr-card img {
+    width: 132px;
+    height: 132px;
+    border-radius: 10px;
+    display: block;
+    margin: 0 auto 8px;
+    background: #fff;
+  }
+  .qr-card span {
+    font-size: 0.78rem;
+    color: var(--muted);
+    display: block;
+    line-height: 1.3;
+  }
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin-top: 14px;
+  }
+
+  .demos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+  @media (max-width: 680px) {
+    .demos { grid-template-columns: 1fr; }
+  }
+  .demo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    padding: 14px;
+  }
+  .demo-card video {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    max-height: 520px;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #000;
+    display: block;
+  }
+  .demo-card h3 {
+    margin: 12px 2px 4px;
+    font-size: 1.02rem;
+  }
+  .demo-card p {
+    margin: 0 2px 2px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .section-title {
+    font-size: 1.32rem;
+    letter-spacing: -0.015em;
+    margin: 0 0 16px;
+  }
+  .features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 42px;
+  }
+  @media (max-width: 780px) { .features { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .features { grid-template-columns: 1fr; } }
+  .feat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .feat strong {
+    display: block;
+    font-size: 0.98rem;
+    margin-bottom: 6px;
+  }
+  .feat span {
+    font-size: 0.89rem;
+    color: var(--muted);
+    display: block;
+  }
+
+  .compat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 42px;
+  }
+  .compat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .compat-pill {
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 24px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  footer a { color: var(--link); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="lang-bar" aria-label="Language">
+    <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">English</button>
+    <button type="button" class="lang-btn" data-set-lang="zh-Hans" aria-pressed="false">简体中文</button>
+    <button type="button" class="lang-btn" data-set-lang="ja" aria-pressed="false">日本語</button>
+    <button type="button" class="lang-btn" data-set-lang="de" aria-pressed="false">Deutsch</button>
+    <button type="button" class="lang-btn" data-set-lang="fr" aria-pressed="false">Français</button>
+    <button type="button" class="lang-btn" data-set-lang="es" aria-pressed="false">Español</button>
+    <button type="button" class="lang-btn" data-set-lang="pt-BR" aria-pressed="false">Português (Brasil)</button>
+    <button type="button" class="lang-btn" data-set-lang="it" aria-pressed="false">Italiano</button>
+  </nav>
+
+  <main id="app-root">
+    <!-- Static fallback content rendered immediately before JS hydration -->
+    <section class="hero">
+      <div>
+        <div class="brand-row">
+          <img class="app-icon" src="./assets/app-icon.png" alt="YanPian app icon" width="52" height="52">
+          <div>
+            <span class="brand-name" id="t-brand">YanPian (岩片)</span>
+            <span class="pill-tag" id="t-badge">Free · iOS</span>
+          </div>
+        </div>
+        <h1 id="t-headline">Turn Your Phone Gimbal into a 15m Climbing Cameraman</h1>
+        <p class="lead" id="t-lead">Built for solo lead, top-rope, and auto-belay climbers. Mount your iPhone, start hands-free, stay framed with smooth auto-zoom, and fast-forward chalk-ups &amp; falls in one tap—100% on-device with no account.</p>
+        <div class="cta-row">
+          <a class="btn-primary" id="t-cta" href="https://apps.apple.com/app/id6800534375" target="_blank" rel="noopener">Download on the App Store</a>
+          <a class="btn-secondary cross-link" id="t-press" href="./press/">Press &amp; Reviewer Kit</a>
+        </div>
+        <div class="meta-strip" id="t-meta">
+          <span>No account required</span>
+          <span>100% on-device AI</span>
+          <span>4K directly to Photos</span>
+          <span>Optional Apple Watch preview</span>
+        </div>
+      </div>
+      <div class="qr-card">
+        <img src="./assets/appstore-qr.png" alt="App Store QR Code" width="132" height="132">
+        <span id="t-qr">Scan with iPhone to install free</span>
+      </div>
+    </section>
+
+    <section class="demos" aria-label="Product demos">
+      <div class="demo-card">
+        <video src="./assets/demo-autotrack.mp4" poster="./assets/poster-autotrack.jpg" autoplay loop muted playsinline controls></video>
+        <h3 id="t-d1-title">15m Tall-Wall Auto-Zoom &amp; Lowering Overview</h3>
+        <p id="t-d1-desc">Stays locked even with your back turned or gym passers-by, freezes through rope swings, and auto-zooms out while lowering to show the full route.</p>
+      </div>
+      <div class="demo-card">
+        <video src="./assets/demo-fastforward.mp4" poster="./assets/poster-fastforward.jpg" autoplay loop muted playsinline controls></video>
+        <h3 id="t-d2-title">1×–32× Auto Fast-Forward (Zero Re-encode)</h3>
+        <p id="t-d2-desc">Automatically flags chalk-ups, hangdog rests, and optional falls—keeps key moves at 1× and saves a new clip in seconds while keeping the original intact.</p>
+      </div>
+    </section>
+
+    <h2 class="section-title" id="t-feat-heading">Built specifically for vertical walls</h2>
+    <section class="features" id="t-features"></section>
+
+    <section class="compat">
+      <h2 class="section-title" id="t-compat-heading" style="margin-bottom:6px;">Compatible Hardware</h2>
+      <p id="t-compat-desc" style="margin:0;color:var(--muted);font-size:0.93rem;">Works with consumer gimbals you already own—or phone-only on a static tripod with auto-zoom framing.</p>
+      <div class="compat-pills">
+        <span class="compat-pill">DJI Osmo Mobile (OM7P / OM8)</span>
+        <span class="compat-pill">Insta360 Flow Series (Flow Pro)</span>
+        <span class="compat-pill">Zhiyun CQ5</span>
+        <span class="compat-pill" id="t-compat-static">Phone-Only Static Tripod</span>
+        <span class="compat-pill" id="t-compat-watch">Apple Watch (Optional)</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Jin · YanPian (岩片)</span>
+    <nav>
+      <a class="cross-link" href="./press/" id="t-nav-press">Press Kit</a>
+      <a class="cross-link" href="./support/" id="t-nav-support">Support</a>
+      <a class="cross-link" href="./privacy/" id="t-nav-privacy">Privacy</a>
+      <a href="mailto:igaojin@qq.com">igaojin@qq.com</a>
+    </nav>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var COPY = {
+    "en": {
+      title: "YanPian (岩片) · Auto-Tracking Climbing Camera for iPhone",
+      brand: "YanPian (岩片)",
+      badge: "Free · iOS",
+      headline: "Turn Your Phone Gimbal into a 15m Climbing Cameraman",
+      lead: "Built for solo lead, top-rope, and auto-belay climbers. Mount your iPhone, start hands-free, stay framed with smooth auto-zoom, and fast-forward chalk-ups & falls in one tap—100% on-device with no account.",
+      cta: "Download on the App Store",
+      ctaUrl: "https://apps.apple.com/app/id6800534375",
+      press: "Press & Reviewer Kit",
+      qr: "Scan with iPhone to install free",
+      meta: ["No account required", "100% on-device AI", "4K directly to Photos", "Optional Apple Watch preview"],
+      d1Title: "15m Tall-Wall Auto-Zoom & Lowering Overview",
+      d1Desc: "Stays locked even with your back turned or gym passers-by, freezes through rope swings, and auto-zooms out while lowering to show the full route.",
+      d2Title: "1×–32× Auto Fast-Forward (Zero Re-encode)",
+      d2Desc: "Automatically flags chalk-ups, hangdog rests, and optional falls—keeps key moves at 1× and saves a new clip in seconds while keeping the original intact.",
+      featHeading: "Built specifically for vertical walls",
+      features: [
+        ["Hands-Free Start", "Enroll your face once, raise both arms in a T-pose, or tap any climber directly on screen to lock on and record."],
+        ["Back-View & Occlusion Ready", "Climbing-tuned tracking keeps your footwork crisp even with your back to the wall or busy-gym passers-by."],
+        ["Lowering Wide Overview", "Sustained lowering automatically pulls back to wide angle so friends see the full wall height and steepness."],
+        ["Auto-Belay Check Reminder", "Optional torch & pause warning if no overhead auto-belay webbing is detected. Always perform a manual safety check."],
+        ["Never Lose a Send", "Pre-climb storage check, incoming-call banner continuity, blocked-view chime & flash, and auto screen-dimming."],
+        ["Apple Watch & Privacy", "Raise your wrist to inspect lock-on confirmation photos and live framing. Zero uploads, zero accounts, fully offline."]
+      ],
+      compatHeading: "Compatible Hardware",
+      compatDesc: "Works with consumer gimbals you already own—or phone-only on a static tripod with auto-zoom framing.",
+      compatStatic: "Phone-Only Static Tripod",
+      compatWatch: "Apple Watch (Optional)",
+      navPress: "Press Kit", navSupport: "Support", navPrivacy: "Privacy"
+    },
+    "zh-Hans": {
+      title: "岩片 · 专注攀岩，架好就拍（15 米高墙云台自动跟拍相机）",
+      brand: "岩片 · YanPian",
+      badge: "免费 · iOS",
+      headline: "专注攀岩，架好就拍——让手机云台变成你的高墙摄影师",
+      lead: "专为独自刷难度、顶绳与自保的岩友打造。连上兼容云台，墙脚侧平举或刷脸自动开录，背身也能自动抬头变焦，放绳自动拍全整条线，拍完一键 1×–32× 跳过打粉休息与掉落。",
+      cta: "App Store 免费下载",
+      ctaUrl: "https://apps.apple.com/cn/app/id6800534375",
+      press: "媒体 / 博主资料包",
+      qr: "iPhone 扫码直达 App Store",
+      meta: ["免注册无广告", "100% 本机离线计算", "4K 直存系统相册", "支持 Apple Watch 确认"],
+      d1Title: "15 米高墙同墙对比：自动抬头变焦 + 放绳全景",
+      d1Desc: "背对镜头、大仰角屋檐、地面有人路过都不易换人；持续放绳下降时自动拉远，完整记录线路高度与仰角。",
+      d2Title: "1×–32× 一键快进跳过打粉、休息与掉落",
+      d2Desc: "基于取景轨迹自动标出打粉休息与脱落摆荡段，关键难点保持原速，零重编码另存新成片，原片完整保留。",
+      featHeading: "专为垂直岩壁场景打磨",
+      features: [
+        ["三种无感开局", "支持人脸开局、墙脚双手侧平举（闪灯两次开录）及画面点选人物，无需来回跑按快门。"],
+        ["背身稳跟 + 自动变焦", "在设定的最大倍率内随攀爬高度平滑变焦，远端机位也能看清脚点与发力细节。"],
+        ["放绳自动拍全整条线", "持续下降时自动退回广角全景，发给朋友或发小红书终于看得出路线有多高多陡。"],
+        ["自保起攀辅助提醒", "开启后若未识别到头顶自保扁带，闪灯并暂缓自动开录（离地前仍须人工二次检查）。"],
+        ["防翻车细节拉满", "开拍前存储空间预警、挡镜声光提醒、来电横幅不断录、无操作自动暗屏省电。"],
+        ["Apple Watch & 隐私", "抬腕查看锁定确认照与实时取景镜像；录像与人脸识别全程本机完成，零云端上传。"]
+      ],
+      compatHeading: "支持硬件",
+      compatDesc: "支持你手头现有的主流手机云台；无云台时也支持固定三脚架自动变焦录制。",
+      compatStatic: "无云台三脚架",
+      compatWatch: "Apple Watch（可选）",
+      navPress: "资料包", navSupport: "支持", navPrivacy: "隐私"
+    },
+    "ja": {
+      title: "YanPian (岩片) · クライミング自動追尾カメラ",
+      brand: "YanPian (岩片)",
+      badge: "無料 · iOS",
+      headline: "手持ちのジンバルが、15mの高壁を自動撮影する専属カメラマンに",
+      lead: "ソロのリード・トップロープ・オートビレイに最適。iPhoneを置いてハンズフリーで録画開始。背中向きでも滑らかに自動ズームし、ロワーダウンでルート全景を収め、チョークやレストはワンタップで1×–32×早送り。",
+      cta: "App Storeで無料ダウンロード",
+      ctaUrl: "https://apps.apple.com/jp/app/id6800534375",
+      press: "プレス・レビュー資料",
+      qr: "iPhoneでスキャンして入手",
+      meta: ["アカウント不要", "100%オンデバイス処理", "4K直接保存", "Apple Watch対応"],
+      d1Title: "15m壁の自動ズーム追尾＋ロワーダウン全景",
+      d1Desc: "背面や他のクライマーの横切りにも強く、フォール時は安定保持。下降時に自動で引いて壁全体を撮影。",
+      d2Title: "1×–32× 自動早送り（再エンコードなし）",
+      d2Desc: "チョークアップ・レスト・フォールを自動検出。核心は1×のまま、元動画を残して数秒で書き出し。",
+      featHeading: "クライミング専用に設計",
+      features: [
+        ["3つの開始方法", "顔認識・両腕を横に広げるTポーズ・画面タップから選択可能。"],
+        ["背面追尾＆自動ズーム", "壁に背を向けても足元までくっきり追尾。設定倍率内で自動ズーム。"],
+        ["下降時の自動全景", "ロワーダウンに合わせて自動でワイドに戻り、傾斜や高さを共有。"],
+        ["オートビレイ確認", "頭上のウェビングが未検出時にライトと一時停止でお知らせ（目視確認必須）。"],
+        ["撮影ミスを防止", "空き容量チェック、遮り警告、着信継続録画、画面自動減光。"],
+        ["Apple Watch・プライバシー", "手元でロック確認写真とプレビュー表示。クラウド送信・登録なし。"]
+      ],
+      compatHeading: "対応デバイス",
+      compatDesc: "お持ちの市販ジンバルに対応。ジンバルなしでも三脚＋自動ズームで録画可能。",
+      compatStatic: "三脚のみ（ジンバルなし）",
+      compatWatch: "Apple Watch（任意）",
+      navPress: "プレス資料", navSupport: "サポート", navPrivacy: "プライバシー"
+    },
+    "de": {
+      title: "YanPian · Auto-Tracking Kletterkamera für iPhone",
+      brand: "YanPian (岩片)",
+      badge: "Kostenlos · iOS",
+      headline: "Mach dein Smartphone-Gimbal zum 15m-Kletterkameramann",
+      lead: "Für Solo-Vorstieg, Toprope und Autobelay. iPhone aufstellen, freihändig starten, per Auto-Zoom scharf im Bild bleiben und Chalk-Pausen sowie Stürze mit 1×–32× überspringen – 100 % offline ohne Konto.",
+      cta: "Im App Store laden",
+      ctaUrl: "https://apps.apple.com/de/app/id6800534375",
+      press: "Presse- & Reviewer-Kit",
+      qr: "Mit iPhone scannen",
+      meta: ["Kein Konto nötig", "100 % On-Device-KI", "4K direkt in Fotos", "Apple Watch optional"],
+      d1Title: "15m-Wand: Auto-Zoom & Ablass-Übersicht",
+      d1Desc: "Hält dich auch mit Rücken zur Kamera und bei Passanten sicher im Bild und zoomt beim Ablassen automatisch weit auf.",
+      d2Title: "1×–32× Auto-Zeitraffer ohne Neucodierung",
+      d2Desc: "Markiert Chalk-Pausen, Hängen und Stürze automatisch – Crux bleibt in 1×, Originalvideo bleibt erhalten.",
+      featHeading: "Speziell für vertikale Wände",
+      features: [
+        ["Freihändiger Start", "Gesichtsstart, T-Pose oder einfaches Antippen des Kletterers."],
+        ["Rückenansicht & Verdeckung", "Zuverlässiges Tracking trotz Rückenlage und belebter Halle."],
+        ["Weitwinkel beim Ablassen", "Zeigt beim Herunterlassen automatisch Höhe und Überhang."],
+        ["Autobelay-Erinnerung", "Optionale Warnung ohne erkannte Sicherungsschlinge (Partner-/Eigenkontrolle bleibt Pflicht)."],
+        ["Kein verpasster Durchstieg", "Speicherwarnung, Sichtblock-Signal, Weiteraufnahme bei Anrufen & Auto-Dimming."],
+        ["Watch & Datenschutz", "Bestätigungsfoto am Handgelenk prüfen. Keine Cloud, keine Registrierung."]
+      ],
+      compatHeading: "Kompatible Hardware",
+      compatDesc: "Funktioniert mit Gimbals, die du schon hast – oder solo auf einem Stativ mit Auto-Zoom.",
+      compatStatic: "Stativ ohne Gimbal",
+      compatWatch: "Apple Watch (optional)",
+      navPress: "Presse-Kit", navSupport: "Support", navPrivacy: "Datenschutz"
+    },
+    "fr": {
+      title: "YanPian · Caméra d’escalade à suivi automatique",
+      brand: "YanPian (岩片)",
+      badge: "Gratuit · iOS",
+      headline: "Transformez votre gimbal en cadreur dédié pour voies de 15 m",
+      lead: "Conçu pour l’escalade en solo (tête, moulinette, enrouleur). Posez votre iPhone, démarrez sans les mains, gardez les pieds nets grâce au zoom auto et accélérez magnésie et chutes en 1×–32× — 100 % hors ligne.",
+      cta: "Télécharger sur l’App Store",
+      ctaUrl: "https://apps.apple.com/fr/app/id6800534375",
+      press: "Kit Presse & Testeurs",
+      qr: "Scanner avec iPhone",
+      meta: ["Sans compte", "IA 100 % locale", "4K dans Photos", "Apple Watch en option"],
+      d1Title: "Mur de 15 m : zoom auto & vue large à la descente",
+      d1Desc: "Reste verrouillé de dos et malgré les passages, puis dézoome automatiquement à la descente pour montrer toute la voie.",
+      d2Title: "Avance rapide 1×–32× sans réencodage",
+      d2Desc: "Repère automatiquement magnésie, repos et chutes ; le crux reste en 1× et l’original est conservé.",
+      featHeading: "Pensé pour les parois verticales",
+      features: [
+        ["Démarrage mains libres", "Visage, bras en T ou simple toucher sur l’écran."],
+        ["Suivi de dos fiable", "Algorithme escalade qui garde vos appuis nets même en dévers."],
+        ["Vue globale à la descente", "Dézoom fluide automatique en moulinette pour révéler la hauteur."],
+        ["Rappel enrouleur", "Alerte lumineuse optionnelle si aucune sangle n’est détectée (contrôle manuel obligatoire)."],
+        ["Anti-ratés en salle", "Alerte stockage, écran assombri auto, signal si caméra bloquée."],
+        ["Watch & vie privée", "Photo de verrouillage au poignet. Aucun envoi cloud, zéro compte."]
+      ],
+      compatHeading: "Matériel compatible",
+      compatDesc: "Compatible avec vos gimbals existants, ou sur simple trépied avec zoom automatique.",
+      compatStatic: "Trépied sans gimbal",
+      compatWatch: "Apple Watch (option)",
+      navPress: "Kit Presse", navSupport: "Support", navPrivacy: "Confidentialité"
+    },
+    "es": {
+      title: "YanPian · Cámara de escalada con seguimiento automático",
+      brand: "YanPian (岩片)",
+      badge: "Gratis · iOS",
+      headline: "Convierte tu gimbal en un cámara para muros de 15 m",
+      lead: "Hecha para escalar solo en deportiva, top rope y autoasegurador. Coloca tu iPhone, empieza sin manos, mantén un zoom suave y acelera magnesio y caídas en 1×–32× — 100 % en el dispositivo y sin cuenta.",
+      cta: "Descargar en App Store",
+      ctaUrl: "https://apps.apple.com/es/app/id6800534375",
+      press: "Kit de Prensa",
+      qr: "Escanea con tu iPhone",
+      meta: ["Sin cuenta", "IA 100 % local", "4K directo a Fotos", "Apple Watch opcional"],
+      d1Title: "Muro de 15 m: zoom auto y plano general al bajar",
+      d1Desc: "Sigue de espaldas y con gente pasando; se abre automáticamente al descender para mostrar toda la vía.",
+      d2Title: "Avance rápido 1×–32× sin recodificar",
+      d2Desc: "Detecta magnesio, descansos y caídas; mantiene el crux a 1× y conserva el vídeo original.",
+      featHeading: "Diseñada para paredes verticales",
+      features: [
+        ["Inicio sin manos", "Por rostro, brazos en T o tocando al escalador en pantalla."],
+        ["Seguimiento de espaldas", "Encuadre pensado para ver tus pies con nitidez hasta el top."],
+        ["Plano abierto al bajar", "Muestra la altura y el desplome completo de la ruta."],
+        ["Aviso autoasegurador", "Alerta opcional si no detecta la cinta superior (revisa siempre a mano)."],
+        ["No pierdas ningún encadene", "Aviso de espacio, cámara tapada, llamadas en banner y atenuación auto."],
+        ["Watch y privacidad", "Confirma la foto de bloqueo en la muñeca. Cero subidas a la nube."]
+      ],
+      compatHeading: "Hardware compatible",
+      compatDesc: "Funciona con el gimbal que ya tienes o solo con trípode fijo y zoom automático.",
+      compatStatic: "Trípode sin gimbal",
+      compatWatch: "Apple Watch (opcional)",
+      navPress: "Prensa", navSupport: "Soporte", navPrivacy: "Privacidad"
+    },
+    "pt-BR": {
+      title: "YanPian · Câmera de escalada com rastreamento automático",
+      brand: "YanPian (岩片)",
+      badge: "Grátis · iOS",
+      headline: "Transforme seu gimbal em um cinegrafista para vias de 15 m",
+      lead: "Feito para escalada solo em guiada, top rope e auto-belay. Posicione o iPhone, inicie sem as mãos, mantenha o zoom suave e acelere magnésio e quedas em 1×–32× — 100% no aparelho e sem conta.",
+      cta: "Baixar na App Store",
+      ctaUrl: "https://apps.apple.com/br/app/id6800534375",
+      press: "Kit de Imprensa",
+      qr: "Escaneie com o iPhone",
+      meta: ["Sem cadastro", "IA 100% local", "4K direto em Fotos", "Apple Watch opcional"],
+      d1Title: "Parede de 15 m: zoom auto e aberta na descida",
+      d1Desc: "Mantém o foco mesmo de costas e com movimento no ginásio, abrindo automaticamente na descida.",
+      d2Title: "Avanço rápido 1×–32× sem recodificar",
+      d2Desc: "Marca descansos, magnésio e quedas automaticamente; mantém o crux em 1× e preserva o original.",
+      featHeading: "Feito para paredes verticais",
+      features: [
+        ["Início sem as mãos", "Rosto, braços abertos ou toque direto no escalador."],
+        ["Foco de costas", "Acompanha seus pés com nitidez até o topo."],
+        ["Plano aberto ao descer", "Mostra a altura e a inclinação real da via."],
+        ["Aviso de auto-belay", "Alerta opcional se não detectar a fita (faça sempre checagem manual)."],
+        ["Sem perder a cadena", "Aviso de espaço, lente bloqueada e escurecimento automático."],
+        ["Watch e privacidade", "Foto de confirmação no pulso. Zero nuvem, zero conta."]
+      ],
+      compatHeading: "Hardware compatível",
+      compatDesc: "Funciona com o gimbal que você já tem ou em tripé fixo com zoom automático.",
+      compatStatic: "Tripé sem gimbal",
+      compatWatch: "Apple Watch (opcional)",
+      navPress: "Imprensa", navSupport: "Suporte", navPrivacy: "Privacidade"
+    },
+    "it": {
+      title: "YanPian · Fotocamera da arrampicata con auto-tracking",
+      brand: "YanPian (岩片)",
+      badge: "Gratis · iOS",
+      headline: "Trasforma il tuo gimbal in un cameraman per pareti da 15 m",
+      lead: "Pensata per lead, top rope e auto-belay in solitaria. Posiziona l’iPhone, avvia senza mani, resta a fuoco con auto-zoom e velocizza magnesite e cadute da 1× a 32× — 100% sul dispositivo e senza account.",
+      cta: "Scarica su App Store",
+      ctaUrl: "https://apps.apple.com/it/app/id6800534375",
+      press: "Press Kit",
+      qr: "Scansiona con iPhone",
+      meta: ["Nessun account", "IA 100% locale", "4K in Foto", "Apple Watch opzionale"],
+      d1Title: "Parete da 15 m: auto-zoom e panoramica in discesa",
+      d1Desc: "Ti segue anche di spalle e con persone davanti, allargando in automatico durante la calata.",
+      d2Title: "Avanzamento rapido 1×–32× senza ricodifica",
+      d2Desc: "Segnala magnesite, riposi e cadute; mantiene il crux a 1× salvando una nuova clip in secondi.",
+      featHeading: "Creata per pareti verticali",
+      features: [
+        ["Avvio senza mani", "Volto, braccia aperte o tocco diretto sullo schermo."],
+        ["Tracking di spalle", "Piedi sempre nitidi anche sugli strapiombi."],
+        ["Panoramica in calata", "Mostra altezza e inclinazione completa della via."],
+        ["Avviso auto-belay", "Avviso opzionale senza fettuccia rilevata (controllo manuale obbligatorio)."],
+        ["Nessun giro perso", "Avviso memoria, lente coperta, schermo oscurato in automatico."],
+        ["Watch e privacy", "Controlla lo scatto di blocco al polso. Zero cloud, zero account."]
+      ],
+      compatHeading: "Hardware compatibile",
+      compatDesc: "Funziona con i gimbal più diffusi oppure su treppiede fisso con zoom automatico.",
+      compatStatic: "Treppiede senza gimbal",
+      compatWatch: "Apple Watch (opzionale)",
+      navPress: "Press Kit", navSupport: "Supporto", navPrivacy: "Privacy"
+    }
+  };
+
+  function detectLang() {
+    var params = new URLSearchParams(window.location.search);
+    var q = params.get("lang");
+    if (q && COPY[q]) return q;
+    var list = navigator.languages || [navigator.language || "en"];
+    for (var i = 0; i < list.length; i++) {
+      var l = (list[i] || "").toLowerCase();
+      if (l.startsWith("zh")) return "zh-Hans";
+      if (l.startsWith("ja")) return "ja";
+      if (l.startsWith("de")) return "de";
+      if (l.startsWith("fr")) return "fr";
+      if (l.startsWith("es")) return "es";
+      if (l.startsWith("pt")) return "pt-BR";
+      if (l.startsWith("it")) return "it";
+      if (l.startsWith("en")) return "en";
+    }
+    return "en";
+  }
+
+  function applyLang(lang, pushUrl) {
+    var c = COPY[lang] || COPY.en;
+    document.documentElement.lang = lang;
+    document.title = c.title;
+    document.getElementById("t-brand").textContent = c.brand;
+    document.getElementById("t-badge").textContent = c.badge;
+    document.getElementById("t-headline").textContent = c.headline;
+    document.getElementById("t-lead").textContent = c.lead;
+    var cta = document.getElementById("t-cta");
+    cta.textContent = c.cta;
+    cta.href = c.ctaUrl;
+    document.getElementById("t-press").textContent = c.press;
+    document.getElementById("t-qr").textContent = c.qr;
+    document.getElementById("t-meta").innerHTML = c.meta.map(function (m) { return "<span>" + m + "</span>"; }).join("");
+    document.getElementById("t-d1-title").textContent = c.d1Title;
+    document.getElementById("t-d1-desc").textContent = c.d1Desc;
+    document.getElementById("t-d2-title").textContent = c.d2Title;
+    document.getElementById("t-d2-desc").textContent = c.d2Desc;
+    document.getElementById("t-feat-heading").textContent = c.featHeading;
+    document.getElementById("t-features").innerHTML = c.features.map(function (f) {
+      return '<div class="feat"><strong>' + f[0] + '</strong><span>' + f[1] + '</span></div>';
+    }).join("");
+    document.getElementById("t-compat-heading").textContent = c.compatHeading;
+    document.getElementById("t-compat-desc").textContent = c.compatDesc;
+    document.getElementById("t-compat-static").textContent = c.compatStatic;
+    document.getElementById("t-compat-watch").textContent = c.compatWatch;
+    document.getElementById("t-nav-press").textContent = c.navPress;
+    document.getElementById("t-nav-support").textContent = c.navSupport;
+    document.getElementById("t-nav-privacy").textContent = c.navPrivacy;
+
+    document.querySelectorAll(".lang-btn").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.dataset.setLang === lang ? "true" : "false");
+    });
+    document.querySelectorAll(".cross-link").forEach(function (a) {
+      var base = a.getAttribute("href").split("?")[0];
+      a.setAttribute("href", base + "?lang=" + encodeURIComponent(lang));
+    });
+    if (pushUrl) {
+      var url = new URL(window.location.href);
+      url.searchParams.set("lang", lang);
+      window.history.replaceState({}, "", url.toString());
+    }
+  }
+
+  document.querySelectorAll(".lang-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () { applyLang(btn.dataset.setLang, true); });
+  });
+  applyLang(detectLang(), false);
+})();
+</script>
+</body>
+</html>
