@@ -228,17 +228,39 @@
 </div>
 <script>
 (function () {
+  var PROVIDER_TOKEN = "";
   var params = new URLSearchParams(window.location.search);
+  var rawSrc = params.get("src") || params.get("utm_source") || params.get("ct") || "";
+  var src = rawSrc.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40);
   var q = params.get("lang");
   var initial = (q && q.startsWith("zh")) ? "zh-Hans" : (q === "en" ? "en" : ((navigator.language || "").startsWith("zh") ? "zh-Hans" : "en"));
+
+  function decorateStoreLinks() {
+    if (!src) return;
+    document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function (a) {
+      var base = a.getAttribute("href").split("?")[0];
+      if (PROVIDER_TOKEN) {
+        a.setAttribute("href", "https://apps.apple.com/app/apple-store/id6800534375?pt=" + encodeURIComponent(PROVIDER_TOKEN) + "&ct=" + encodeURIComponent(src) + "&mt=8");
+      } else {
+        a.setAttribute("href", base + "?ct=" + encodeURIComponent(src) + "&mt=8");
+      }
+    });
+  }
+
   function set(lang) {
     document.querySelectorAll(".pane").forEach(function (el) { el.classList.toggle("active", el.dataset.lang === lang); });
     document.querySelectorAll(".lang-btn").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.setLang === lang ? "true" : "false"); });
-    document.querySelector(".home-link").setAttribute("href", "../?lang=" + encodeURIComponent(lang));
+    var qs = "lang=" + encodeURIComponent(lang) + (src ? "&src=" + encodeURIComponent(src) : "");
+    document.querySelector(".home-link").setAttribute("href", "../?" + qs);
+    document.querySelectorAll('footer a[href*="support"], footer a[href*="privacy"]').forEach(function (a) {
+      var base = a.getAttribute("href").split("?")[0];
+      a.setAttribute("href", base + "?" + qs);
+    });
   }
   document.querySelectorAll(".lang-btn").forEach(function (b) {
     b.addEventListener("click", function () { set(b.dataset.setLang); });
   });
+  decorateStoreLinks();
   set(initial);
 })();
 </script>

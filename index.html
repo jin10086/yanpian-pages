@@ -633,6 +633,28 @@
     }
   };
 
+  // Optional Apple App Store Connect Provider Token (pt) for official Campaign attribution.
+  // Fill in once retrieved from App Store Connect -> App Analytics -> Campaigns.
+  var PROVIDER_TOKEN = "";
+
+  function getCampaignSrc() {
+    var params = new URLSearchParams(window.location.search);
+    var raw = params.get("src") || params.get("utm_source") || params.get("ct") || "";
+    var clean = raw.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40);
+    return clean;
+  }
+
+  function decorateAppStoreUrl(baseUrl, src) {
+    if (!src) return baseUrl;
+    var sep = baseUrl.indexOf("?") === -1 ? "?" : "&";
+    if (PROVIDER_TOKEN) {
+      return "https://apps.apple.com/app/apple-store/id6800534375?pt=" + encodeURIComponent(PROVIDER_TOKEN) + "&ct=" + encodeURIComponent(src) + "&mt=8";
+    }
+    return baseUrl + sep + "ct=" + encodeURIComponent(src) + "&mt=8";
+  }
+
+  var CAMPAIGN_SRC = getCampaignSrc();
+
   function detectLang() {
     var params = new URLSearchParams(window.location.search);
     var q = params.get("lang");
@@ -662,7 +684,7 @@
     document.getElementById("t-lead").textContent = c.lead;
     var cta = document.getElementById("t-cta");
     cta.textContent = c.cta;
-    cta.href = c.ctaUrl;
+    cta.href = decorateAppStoreUrl(c.ctaUrl, CAMPAIGN_SRC);
     document.getElementById("t-press").textContent = c.press;
     document.getElementById("t-qr").textContent = c.qr;
     document.getElementById("t-meta").innerHTML = c.meta.map(function (m) { return "<span>" + m + "</span>"; }).join("");
@@ -687,11 +709,14 @@
     });
     document.querySelectorAll(".cross-link").forEach(function (a) {
       var base = a.getAttribute("href").split("?")[0];
-      a.setAttribute("href", base + "?lang=" + encodeURIComponent(lang));
+      var qs = "lang=" + encodeURIComponent(lang);
+      if (CAMPAIGN_SRC) qs += "&src=" + encodeURIComponent(CAMPAIGN_SRC);
+      a.setAttribute("href", base + "?" + qs);
     });
     if (pushUrl) {
       var url = new URL(window.location.href);
       url.searchParams.set("lang", lang);
+      if (CAMPAIGN_SRC) url.searchParams.set("src", CAMPAIGN_SRC);
       window.history.replaceState({}, "", url.toString());
     }
   }
